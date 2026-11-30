@@ -10,11 +10,28 @@
     <!-- CDN Font Awesome resmi untuk ikon medsos & kontak -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- STYLESHEET ANIMASI FLOAT & REVEAL (BUBBLE MASUK) -->
+    <!-- Konfigurasi Warna Kustom: Biru Muda, Putih, dan Burgundy -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        skysoft: '#EBF5FF',
+                        skyblue: '#38BDF8',
+                        skydeep: '#0284C7',
+                        burgundy: '#6D1A36',
+                        burgundydark: '#4A0E23',
+                        burgundylight: '#9D2B52',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- STYLESHEET ANIMASI FLOAT, REVEAL & PART BACKGROUND -->
     <style>
         /* Animasi Mengambang (Floating) */
         @keyframes float {
-
             0%,
             100% {
                 transform: translateY(0px);
@@ -25,8 +42,25 @@
             }
         }
 
+        @keyframes driftSlow {
+            0%,
+            100% {
+                transform: translateY(0px) rotate(var(--rot, 0deg));
+            }
+
+            50% {
+                transform: translateY(-14px) rotate(calc(var(--rot, 0deg) + 4deg));
+            }
+        }
+
         .animate-float {
             animation: float 4s ease-in-out infinite;
+        }
+
+        .bg-prop {
+            animation: driftSlow 7s ease-in-out infinite;
+            pointer-events: none;
+            user-select: none;
         }
 
         /* Animasi Bubble Masuk Saat Scroll (Fade-In & Slide-Up) */
@@ -70,71 +104,105 @@
     </style>
 </head>
 
-<body class="bg-white text-black font-sans antialiased scroll-smooth">
+<body class="bg-white text-burgundydark font-sans antialiased scroll-smooth overflow-x-hidden">
 
-    <!-- NAVIGATION BAR -->
-    <header class="sticky top-0 z-50 bg-black text-white border-b border-gray-800">
+    <!-- NAVIGATION BAR (Burgundy & Biru Muda) -->
+    <header class="sticky top-0 z-50 bg-burgundydark text-white border-b-2 border-skyblue/50 shadow-md">
         <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center relative">
-            <a href="#" class="text-xl font-bold tracking-wider text-blue-500">Portofolio</a>
+            <a href="#" class="text-xl font-extrabold tracking-wider text-skyblue hover:text-white transition-colors">Kucuppp!!</a>
 
             <!-- Tombol Garis 3 (Hamburger Menu) -->
             <button id="menuToggle" type="button"
-                class="text-white hover:text-blue-500 focus:outline-none p-2 rounded-lg border border-gray-800 hover:border-blue-500 transition-colors"
+                class="text-white hover:text-skyblue focus:outline-none p-2 rounded-lg border border-skyblue/40 hover:border-skyblue transition-colors"
                 aria-label="Buka Menu">
                 <i id="menuIcon" class="fa-solid fa-bars text-xl"></i>
             </button>
 
             <!-- Dropdown Menu -->
             <nav id="dropdownMenu"
-                class="hidden absolute right-4 top-full mt-2 w-56 bg-gray-950 border border-gray-800 rounded-xl shadow-2xl py-2 flex-col z-50">
+                class="hidden absolute right-4 top-full mt-2 w-56 bg-burgundydark border-2 border-skyblue/50 rounded-xl shadow-2xl py-2 flex-col z-50">
                 <a href="#about"
-                    class="menu-link px-5 py-3 text-sm font-medium text-gray-200 hover:bg-blue-600/20 hover:text-blue-400 transition-colors flex items-center gap-3">
-                    <i class="fa-solid fa-user w-4 text-blue-500"></i> About Me
+                    class="menu-link px-5 py-3 text-sm font-medium text-skysoft hover:bg-skyblue/20 hover:text-skyblue transition-colors flex items-center gap-3">
+                    <i class="fa-solid fa-user w-4 text-skyblue"></i> About Me
                 </a>
                 <a href="#background"
-                    class="menu-link px-5 py-3 text-sm font-medium text-gray-200 hover:bg-blue-600/20 hover:text-blue-400 transition-colors flex items-center gap-3">
-                    <i class="fa-solid fa-graduation-cap w-4 text-blue-500"></i> Keahlian & Studi
+                    class="menu-link px-5 py-3 text-sm font-medium text-skysoft hover:bg-skyblue/20 hover:text-skyblue transition-colors flex items-center gap-3">
+                    <i class="fa-solid fa-graduation-cap w-4 text-skyblue"></i> Keahlian & Studi
                 </a>
                 <a href="#projects"
-                    class="menu-link px-5 py-3 text-sm font-medium text-gray-200 hover:bg-blue-600/20 hover:text-blue-400 transition-colors flex items-center gap-3">
-                    <i class="fa-solid fa-folder-open w-4 text-blue-500"></i> Karya Saya
+                    class="menu-link px-5 py-3 text-sm font-medium text-skysoft hover:bg-skyblue/20 hover:text-skyblue transition-colors flex items-center gap-3">
+                    <i class="fa-solid fa-folder-open w-4 text-skyblue"></i> Karya Saya
                 </a>
                 <a href="#contact-section"
-                    class="menu-link px-5 py-3 text-sm font-medium text-gray-200 hover:bg-blue-600/20 hover:text-blue-400 transition-colors flex items-center gap-3">
-                    <i class="fa-solid fa-envelope w-4 text-blue-500"></i> Kontak
+                    class="menu-link px-5 py-3 text-sm font-medium text-skysoft hover:bg-skyblue/20 hover:text-skyblue transition-colors flex items-center gap-3">
+                    <i class="fa-solid fa-envelope w-4 text-skyblue"></i> Kontak
                 </a>
             </nav>
         </div>
     </header>
 
-    <!-- ABOUT ME SECTION -->
-    <section id="about" class="bg-black text-white py-24 border-b border-gray-900">
-        <div class="max-w-4xl mx-auto px-4 text-center flex flex-col items-center">
+    <!-- ABOUT ME SECTION (Tampilan Utama dengan Part Assets di Background) -->
+    <section id="about" class="relative overflow-hidden bg-gradient-to-br from-skysoft via-white to-sky-100 text-burgundydark py-24 md:py-28 border-b-2 border-burgundy/15">
+
+        <!-- DEKORASI PART ASSETS DI BACKGROUND TAMPILAN UTAMA -->
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+            <!-- Part 1: Tangan memegang lampu (kiri atas) -->
+            <img src="assets/hand-with-lamp.png" alt=""
+                style="--rot: -12deg; animation-delay: 0s;"
+                class="bg-prop hidden sm:block absolute top-8 left-4 md:left-10 w-24 md:w-32 opacity-30 drop-shadow-md rounded-xl object-contain"
+                onerror="this.style.display='none';">
+
+            <!-- Part 2: Mata berlapis (kanan atas) -->
+            <img src="assets/3eyes.png" alt=""
+                style="--rot: 10deg; animation-delay: 1.2s;"
+                class="bg-prop hidden sm:block absolute top-10 right-4 md:right-12 w-24 md:w-32 opacity-25 drop-shadow-md rounded-2xl object-cover"
+                onerror="this.style.display='none';">
+
+            <!-- Part 3: Gagang telepon oranye (kiri bawah) -->
+            <img src="assets/chellphone.png" alt=""
+                style="--rot: 14deg; animation-delay: 2.1s;"
+                class="bg-prop hidden md:block absolute bottom-10 left-8 lg:left-16 w-24 md:w-28 opacity-30 drop-shadow-md object-contain"
+                onerror="this.style.display='none';">
+
+            <!-- Part 4: Tangan memegang kamera (kanan bawah) -->
+            <img src="assets/cam-with-hand.png" alt=""
+                style="--rot: -10deg; animation-delay: 0.8s;"
+                class="bg-prop hidden sm:block absolute bottom-12 right-4 md:right-12 w-28 md:w-36 opacity-25 drop-shadow-md rounded-xl object-contain"
+                onerror="this.style.display='none';">
+
+            <!-- Part 5: Megafon (tengah bawah / pojok) -->
+            <img src="assets/megaphone.png" alt=""
+                style="--rot: 8deg; animation-delay: 1.7s;"
+                class="bg-prop hidden lg:block absolute bottom-6 left-1/2 -translate-x-1/2 w-24 opacity-20 drop-shadow-md rounded-xl object-contain"
+                onerror="this.style.display='none';">
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center flex flex-col items-center">
 
             <!-- FOTO PROFIL (Dengan Animasi Mengambang) -->
             <div
-                class="mb-6 w-36 h-36 rounded-full overflow-hidden border-4 border-blue-500 shadow-lg bg-gray-800 flex items-center justify-center relative group animate-float reveal-card">
+                class="mb-6 w-36 h-36 rounded-full overflow-hidden border-4 border-burgundy ring-4 ring-skyblue/60 shadow-xl bg-skysoft flex items-center justify-center relative group animate-float reveal-card">
                 <img src="assets/foto-profil.jpeg" alt="Foto Profil Yusuf Abdurahman Sidik"
                     class="w-full h-full object-cover scale-125"
                     style="object-position: 65% center;"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                 <div
-                    class="hidden absolute inset-0 bg-gray-800 text-gray-400 text-xs font-bold items-center justify-center text-center p-2">
+                    class="hidden absolute inset-0 bg-burgundydark text-skysoft text-xs font-bold items-center justify-center text-center p-2">
                     [ assets/foto-profil.jpeg ]
                 </div>
             </div>
 
-            <span class="text-blue-500 font-semibold tracking-wider text-sm uppercase block mb-2 reveal-card">Halo,
+            <span class="text-burgundy font-bold tracking-wider text-sm uppercase block mb-2 reveal-card">Halo,
                 Selamat Datang</span>
-            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight reveal-card delay-1">Perkenalkan, Saya Yusuf Abdurahman
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight text-burgundydark reveal-card delay-1">Perkenalkan, Saya Yusuf Abdurahman
                 Sidik</h1>
 
             <div
-                class="inline-block bg-blue-950/40 border border-blue-500 text-blue-400 px-4 py-1.5 rounded-full text-sm font-medium mb-6 reveal-card delay-1">
+                class="inline-block bg-white/90 backdrop-blur-sm border-2 border-burgundy text-burgundy px-4 py-1.5 rounded-full text-sm font-semibold mb-6 shadow-sm reveal-card delay-1">
                 Mahasiswa Semester 1 • Prodi Teknik Informatika • Universitas Widyatama
             </div>
 
-            <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-8 leading-relaxed reveal-card delay-2">
+            <p class="text-burgundydark/85 bg-white/75 backdrop-blur-[2px] px-4 py-2 rounded-xl text-lg max-w-2xl mx-auto mb-8 leading-relaxed reveal-card delay-2">
                 Saya adalah seorang mahasiswa dibidang Teknik Informatika Universitas Widyatama dengan latar belakang Teknik Komputer &
                 Jaringan (TKJ) saat masih bersekolah di SMK ICB Cinta Teknika. Saya saat ini berfokus mempelajari pengembangan web, algoritma, Design Visual, serta pemeliharaan infrastruktur
                 jaringan.
@@ -144,30 +212,30 @@
             <div class="flex flex-wrap justify-center gap-4 items-center reveal-card delay-3">
                 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=yusuf.abdurahman144@gmail.com&su=Tanya%20Portofolio&body=Halo%20Yusuf,%20saya%20tertarik%20untuk%20berdiskusi..."
                     target="_blank"
-                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 rounded transition-colors inline-flex items-center gap-2">
+                    class="bg-burgundy hover:bg-burgundydark text-white font-semibold px-6 py-2.5 rounded-lg shadow-md transition-colors inline-flex items-center gap-2">
                     <i class="fa-solid fa-envelope"></i> Hubungi via Gmail
                 </a>
 
                 <a href="assets/CV_Yusuf_Abdurahman_Sidik.pdf" download="CV_Yusuf_Abdurahman_Sidik.pdf"
-                    class="border-2 border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-white font-semibold px-6 py-2.5 rounded transition-colors inline-flex items-center gap-2">
+                    class="border-2 border-burgundy bg-white/90 text-burgundy hover:bg-skydeep hover:border-skydeep hover:text-white font-semibold px-6 py-2.5 rounded-lg shadow-sm transition-colors inline-flex items-center gap-2">
                     <i class="fa-solid fa-download"></i> Download CV
                 </a>
 
-                <div class="flex items-center gap-4 bg-gray-900 border border-gray-800 px-4 py-2.5 rounded">
+                <div class="flex items-center gap-4 bg-white/95 border-2 border-burgundy/25 px-4 py-2.5 rounded-lg shadow-sm">
                     <a href="https://www.linkedin.com/in/yusuf-abdurahman-sidik-100608tgllhr?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-                        target="_blank" class="text-gray-400 hover:text-blue-500 text-xl transition-colors"
+                        target="_blank" class="text-burgundy hover:text-skydeep text-xl transition-colors"
                         title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
                     <a href="https://instagram.com/pnggilcupaj._" target="_blank"
-                        class="text-gray-400 hover:text-blue-500 text-xl transition-colors" title="Instagram"><i
+                        class="text-burgundy hover:text-skydeep text-xl transition-colors" title="Instagram"><i
                             class="fa-brands fa-instagram"></i></a>
                     <a href="https://www.tiktok.com/@cuppxyz._?_r=1&_t=ZS-99mN5j1TkbS" target="_blank"
-                        class="text-gray-400 hover:text-blue-500 text-xl transition-colors" title="TikTok"><i
+                        class="text-burgundy hover:text-skydeep text-xl transition-colors" title="TikTok"><i
                             class="fa-brands fa-tiktok"></i></a>
                     <a href="https://youtube.com/@yusufgeminkgemink?si=JL2yujG4ZVjX6BdG" target="_blank"
-                        class="text-gray-400 hover:text-blue-500 text-xl transition-colors" title="YouTube"><i
+                        class="text-burgundy hover:text-skydeep text-xl transition-colors" title="YouTube"><i
                             class="fa-brands fa-youtube"></i></a>
                     <a href="https://github.com/yusufabdurahman144-creator" target="_blank"
-                        class="text-gray-400 hover:text-blue-500 text-xl transition-colors" title="GitHub"><i
+                        class="text-burgundy hover:text-skydeep text-xl transition-colors" title="GitHub"><i
                             class="fa-brands fa-github"></i></a>
                 </div>
             </div>
@@ -177,74 +245,74 @@
     <!-- CONTAINER KEAHLIAN & STUDI -->
     <section id="background">
 
-        <!-- DIAGRAM DATA & SKILL -->
-        <div id="skills" class="bg-gray-950 text-white py-20 border-b border-gray-900">
+        <!-- DIAGRAM DATA & SKILL (Burgundy Deep dengan Aksen Biru Muda & Putih) -->
+        <div id="skills" class="bg-burgundydark text-white py-20 border-b border-burgundy">
             <div class="max-w-5xl mx-auto px-4">
                 <div class="text-center mb-16">
-                    <h2 class="text-3xl font-extrabold uppercase tracking-wider text-blue-500">Diagram Data & Skill</h2>
-                    <div class="h-1 w-16 bg-blue-600 mx-auto mt-3"></div>
-                    <p class="text-gray-400 mt-3 text-sm">Tingkat keahlian teknis berdasarkan rentang waktu pengalaman
+                    <h2 class="text-3xl font-extrabold uppercase tracking-wider text-skyblue">Diagram Data & Skill</h2>
+                    <div class="h-1 w-16 bg-skyblue mx-auto mt-3 rounded-full"></div>
+                    <p class="text-skysoft/80 mt-3 text-sm">Tingkat keahlian teknis berdasarkan rentang waktu pengalaman
                         yang dipelajari.</p>
                 </div>
 
                 <div class="space-y-8">
                     <!-- Skill 1 -->
-                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-800 reveal-card animate-float">
+                    <div class="bg-white text-burgundydark p-6 rounded-xl border-2 border-skyblue shadow-lg reveal-card animate-float">
                         <div class="flex justify-between items-center mb-2">
                             <div>
-                                <h3 class="font-bold text-lg text-white">Networking & Maintenance Hardware</h3>
-                                <span class="text-xs text-blue-400 font-medium">Periode: 2023 – 2026 (3+ Tahun)</span>
+                                <h3 class="font-bold text-lg text-burgundydark">Networking & Maintenance Hardware</h3>
+                                <span class="text-xs text-skydeep font-semibold">Periode: 2023 – 2026 (3+ Tahun)</span>
                             </div>
-                            <span class="text-sm font-bold text-blue-500">90%</span>
+                            <span class="text-sm font-extrabold text-burgundy">90%</span>
                         </div>
-                        <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
-                            <div class="progress-bar bg-blue-600 h-3 rounded-full w-0 transition-all duration-1000 ease-out"
+                        <div class="w-full bg-skysoft rounded-full h-3 overflow-hidden border border-skyblue/30">
+                            <div class="progress-bar bg-gradient-to-r from-skydeep to-burgundy h-3 rounded-full w-0 transition-all duration-1000 ease-out"
                                 data-target="90%"></div>
                         </div>
                     </div>
 
                     <!-- Skill 2 -->
-                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-800 reveal-card delay-1 animate-float">
+                    <div class="bg-white text-burgundydark p-6 rounded-xl border-2 border-skyblue shadow-lg reveal-card delay-1 animate-float">
                         <div class="flex justify-between items-center mb-2">
                             <div>
-                                <h3 class="font-bold text-lg text-white">Konfigurasi MikroTik (Winbox & Routing)</h3>
-                                <span class="text-xs text-blue-400 font-medium">Periode: 2024 – 2026 (2+ Tahun)</span>
+                                <h3 class="font-bold text-lg text-burgundydark">Konfigurasi MikroTik (Winbox & Routing)</h3>
+                                <span class="text-xs text-skydeep font-semibold">Periode: 2024 – 2026 (2+ Tahun)</span>
                             </div>
-                            <span class="text-sm font-bold text-blue-500">80%</span>
+                            <span class="text-sm font-extrabold text-burgundy">80%</span>
                         </div>
-                        <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
-                            <div class="progress-bar bg-blue-600 h-3 rounded-full w-0 transition-all duration-1000 ease-out"
+                        <div class="w-full bg-skysoft rounded-full h-3 overflow-hidden border border-skyblue/30">
+                            <div class="progress-bar bg-gradient-to-r from-skydeep to-burgundy h-3 rounded-full w-0 transition-all duration-1000 ease-out"
                                 data-target="80%"></div>
                         </div>
                     </div>
 
                     <!-- Skill 3 -->
-                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-800 reveal-card delay-2 animate-float">
+                    <div class="bg-white text-burgundydark p-6 rounded-xl border-2 border-skyblue shadow-lg reveal-card delay-2 animate-float">
                         <div class="flex justify-between items-center mb-2">
                             <div>
-                                <h3 class="font-bold text-lg text-white">Editing Visual Design</h3>
-                                <span class="text-xs text-blue-400 font-medium">Belajar dirumah (otodidak)</span>
+                                <h3 class="font-bold text-lg text-burgundydark">Editing Visual Design</h3>
+                                <span class="text-xs text-skydeep font-semibold">Belajar dirumah (otodidak)</span>
                             </div>
-                            <span class="text-sm font-bold text-blue-500">80%</span>
+                            <span class="text-sm font-extrabold text-burgundy">80%</span>
                         </div>
-                        <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
-                            <div class="progress-bar bg-blue-600 h-3 rounded-full w-0 transition-all duration-1000 ease-out"
+                        <div class="w-full bg-skysoft rounded-full h-3 overflow-hidden border border-skyblue/30">
+                            <div class="progress-bar bg-gradient-to-r from-skydeep to-burgundy h-3 rounded-full w-0 transition-all duration-1000 ease-out"
                                 data-target="80%"></div>
                         </div>
                     </div>
 
                     <!-- Skill 4 -->
-                    <div class="bg-gray-900 p-6 rounded-lg border border-gray-800 reveal-card delay-3 animate-float">
+                    <div class="bg-white text-burgundydark p-6 rounded-xl border-2 border-skyblue shadow-lg reveal-card delay-3 animate-float">
                         <div class="flex justify-between items-center mb-2">
                             <div>
-                                <h3 class="font-bold text-lg text-white">Web Development (HTML, Tailwind CSS) & C++</h3>
-                                <span class="text-xs text-blue-400 font-medium">Periode: 2026 – Sekarang (Semester 1
+                                <h3 class="font-bold text-lg text-burgundydark">Web Development (HTML, Tailwind CSS) & C++</h3>
+                                <span class="text-xs text-skydeep font-semibold">Periode: 2026 – Sekarang (Semester 1
                                     IT)</span>
                             </div>
-                            <span class="text-sm font-bold text-blue-500">20%</span>
+                            <span class="text-sm font-extrabold text-burgundy">20%</span>
                         </div>
-                        <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
-                            <div class="progress-bar bg-blue-600 h-3 rounded-full w-0 transition-all duration-1000 ease-out"
+                        <div class="w-full bg-skysoft rounded-full h-3 overflow-hidden border border-skyblue/30">
+                            <div class="progress-bar bg-gradient-to-r from-skydeep to-burgundy h-3 rounded-full w-0 transition-all duration-1000 ease-out"
                                 data-target="20%"></div>
                         </div>
                     </div>
@@ -252,29 +320,29 @@
             </div>
         </div>
 
-        <!-- RIWAYAT STUDI -->
-        <div id="education" class="bg-gray-50 text-black py-20 border-b border-gray-200">
+        <!-- RIWAYAT STUDI (Biru Muda Lembut & Putih dengan Aksen Burgundy) -->
+        <div id="education" class="bg-skysoft text-burgundydark py-20 border-b border-burgundy/15">
             <div class="max-w-5xl mx-auto px-4">
                 <div class="text-center mb-12">
-                    <h2 class="text-3xl font-extrabold uppercase tracking-wider">Riwayat Studi</h2>
-                    <div class="h-1 w-16 bg-blue-600 mx-auto mt-3"></div>
-                    <p class="text-gray-600 mt-3 text-sm">Latar belakang pendidikan formal yang telah dan sedang saya
+                    <h2 class="text-3xl font-extrabold uppercase tracking-wider text-burgundy">Riwayat Studi</h2>
+                    <div class="h-1 w-16 bg-skydeep mx-auto mt-3 rounded-full"></div>
+                    <p class="text-burgundydark/75 mt-3 text-sm">Latar belakang pendidikan formal yang telah dan sedang saya
                         tempuh.</p>
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-8">
                     <!-- Kotak Studi 1 -->
                     <div
-                        class="bg-white p-6 rounded-lg border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] reveal-card animate-float flex flex-col justify-between">
+                        class="bg-white p-6 rounded-xl border-2 border-burgundy shadow-[5px_5px_0px_0px_#38BDF8] reveal-card animate-float flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">2026 -
+                                <span class="text-xs font-bold bg-skysoft text-skydeep border border-skyblue/50 px-3 py-1 rounded-full">2026 -
                                     Sekarang</span>
-                                <i class="fa-solid fa-graduation-cap text-2xl text-blue-600"></i>
+                                <i class="fa-solid fa-graduation-cap text-2xl text-burgundy"></i>
                             </div>
-                            <h3 class="text-xl font-bold">Universitas Widyatama</h3>
-                            <p class="text-blue-600 font-medium text-sm mb-3">S1 Teknik Informatika</p>
-                            <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            <h3 class="text-xl font-bold text-burgundydark">Universitas Widyatama</h3>
+                            <p class="text-skydeep font-semibold text-sm mb-3">S1 Teknik Informatika</p>
+                            <p class="text-burgundydark/75 text-sm leading-relaxed mb-6">
                                 Fokus pada pengembangan perangkat lunak, pemrograman web, struktur data, dan rekayasa
                                 sistem komputer modern.
                             </p>
@@ -282,23 +350,23 @@
 
                         <!-- Tombol Lokasi Google Maps -->
                         <a href="https://maps.app.goo.gl/Pcsa2wxsToRnWRLJA" target="_blank" rel="noopener noreferrer"
-                            class="inline-flex items-center justify-center gap-2 w-full bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border-2 border-black font-semibold py-2 px-4 rounded text-sm transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none">
+                            class="inline-flex items-center justify-center gap-2 w-full bg-skysoft hover:bg-burgundy text-burgundy hover:text-white border-2 border-burgundy font-semibold py-2 px-4 rounded-lg text-sm transition-all shadow-[2px_2px_0px_0px_#6D1A36] hover:shadow-none">
                             <i class="fa-solid fa-location-dot"></i> Lihat Lokasi di Google Maps
                         </a>
                     </div>
 
                     <!-- Kotak Studi 2 -->
                     <div
-                        class="bg-white p-6 rounded-lg border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] reveal-card delay-1 animate-float flex flex-col justify-between">
+                        class="bg-white p-6 rounded-xl border-2 border-burgundy shadow-[5px_5px_0px_0px_#38BDF8] reveal-card delay-1 animate-float flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-bold bg-gray-200 text-gray-800 px-3 py-1 rounded-full">2023 -
+                                <span class="text-xs font-bold bg-burgundy/10 text-burgundy px-3 py-1 rounded-full">2023 -
                                     2026</span>
-                                <i class="fa-solid fa-school text-2xl text-gray-700"></i>
+                                <i class="fa-solid fa-school text-2xl text-skydeep"></i>
                             </div>
-                            <h3 class="text-xl font-bold">SMK ICB Cinta Teknika Bandung</h3>
-                            <p class="text-blue-600 font-medium text-sm mb-3">Teknik Komputer dan Jaringan (TKJ)</p>
-                            <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            <h3 class="text-xl font-bold text-burgundydark">SMK ICB Cinta Teknika Bandung</h3>
+                            <p class="text-skydeep font-semibold text-sm mb-3">Teknik Komputer dan Jaringan (TKJ)</p>
+                            <p class="text-burgundydark/75 text-sm leading-relaxed mb-6">
                                 Mempelajari dasar-dasar jaringan komputer, krimp kabel LAN/Fiber, pemeliharaan server,
                                 dan konfigurasi Mikrotik Router.
                             </p>
@@ -306,7 +374,7 @@
 
                         <!-- Tombol Lokasi Google Maps -->
                         <a href="https://maps.app.goo.gl/CGyh6CYRFk1mmJgE9" target="_blank" rel="noopener noreferrer"
-                            class="inline-flex items-center justify-center gap-2 w-full bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border-2 border-black font-semibold py-2 px-4 rounded text-sm transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none">
+                            class="inline-flex items-center justify-center gap-2 w-full bg-skysoft hover:bg-burgundy text-burgundy hover:text-white border-2 border-burgundy font-semibold py-2 px-4 rounded-lg text-sm transition-all shadow-[2px_2px_0px_0px_#6D1A36] hover:shadow-none">
                             <i class="fa-solid fa-location-dot"></i> Lihat Lokasi di Google Maps
                         </a>
                     </div>
@@ -315,53 +383,53 @@
         </div>
 
         <!-- DIAGRAM MAINTENANCE JARINGAN -->
-        <div id="maintenance" class="bg-black text-white py-20 border-b border-gray-900">
+        <div id="maintenance" class="bg-burgundy text-white py-20 border-b border-burgundydark">
             <div class="max-w-6xl mx-auto px-4">
                 <div class="text-center mb-14">
-                    <h2 class="text-3xl font-extrabold uppercase tracking-wider text-blue-500">Maintenance Jaringan</h2>
-                    <div class="h-1 w-16 bg-blue-600 mx-auto mt-3"></div>
-                    <p class="text-gray-400 mt-3 text-sm">SOP Alur Pemeliharaan & Troubleshooting Infrastructure
+                    <h2 class="text-3xl font-extrabold uppercase tracking-wider text-skyblue">Maintenance Jaringan</h2>
+                    <div class="h-1 w-16 bg-skyblue mx-auto mt-3 rounded-full"></div>
+                    <p class="text-skysoft/85 mt-3 text-sm">SOP Alur Pemeliharaan & Troubleshooting Infrastructure
                         Jaringan yang Saya Terapkan.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative">
                     <div
-                        class="bg-gray-900 border border-gray-800 p-6 rounded-lg relative text-center group hover:border-blue-500 transition-colors reveal-card animate-float">
+                        class="bg-white text-burgundydark border-2 border-skyblue p-6 rounded-xl relative text-center shadow-lg group hover:border-white transition-colors reveal-card animate-float">
                         <div
-                            class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4">
+                            class="w-12 h-12 bg-skydeep text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4 shadow">
                             1</div>
-                        <h3 class="font-bold text-lg mb-2 text-blue-400">Monitoring & Pengecekan Rutin</h3>
-                        <p class="text-gray-400 text-xs leading-relaxed">Pemeriksaan fisik Router, Switch, Access Point
+                        <h3 class="font-bold text-lg mb-2 text-burgundy">Monitoring & Pengecekan Rutin</h3>
+                        <p class="text-burgundydark/75 text-xs leading-relaxed">Pemeriksaan fisik Router, Switch, Access Point
                             (AP), serta pemantauan bandwidth jaringan secara periodik.</p>
                     </div>
 
                     <div
-                        class="bg-gray-900 border border-gray-800 p-6 rounded-lg relative text-center group hover:border-blue-500 transition-colors reveal-card delay-1 animate-float">
+                        class="bg-white text-burgundydark border-2 border-skyblue p-6 rounded-xl relative text-center shadow-lg group hover:border-white transition-colors reveal-card delay-1 animate-float">
                         <div
-                            class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4">
+                            class="w-12 h-12 bg-skydeep text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4 shadow">
                             2</div>
-                        <h3 class="font-bold text-lg mb-2 text-blue-400">Deteksi Troubleshooting</h3>
-                        <p class="text-gray-400 text-xs leading-relaxed">Melakukan analisa saat terjadi kendala jaringan
+                        <h3 class="font-bold text-lg mb-2 text-burgundy">Deteksi Troubleshooting</h3>
+                        <p class="text-burgundydark/75 text-xs leading-relaxed">Melakukan analisa saat terjadi kendala jaringan
                             (packet loss, IP conflict, kabel putus, atau drop bandwidth).</p>
                     </div>
 
                     <div
-                        class="bg-gray-900 border border-gray-800 p-6 rounded-lg relative text-center group hover:border-blue-500 transition-colors reveal-card delay-2 animate-float">
+                        class="bg-white text-burgundydark border-2 border-skyblue p-6 rounded-xl relative text-center shadow-lg group hover:border-white transition-colors reveal-card delay-2 animate-float">
                         <div
-                            class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4">
+                            class="w-12 h-12 bg-skydeep text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4 shadow">
                             3</div>
-                        <h3 class="font-bold text-lg mb-2 text-blue-400">Tindakan Perbaikan</h3>
-                        <p class="text-gray-400 text-xs leading-relaxed">Re-crimping kabel, konfigurasi ulang IP/Winbox
+                        <h3 class="font-bold text-lg mb-2 text-burgundy">Tindakan Perbaikan</h3>
+                        <p class="text-burgundydark/75 text-xs leading-relaxed">Re-crimping kabel, konfigurasi ulang IP/Winbox
                             Mikrotik, reboot hardware, atau perbaikan modul port switch.</p>
                     </div>
 
                     <div
-                        class="bg-gray-900 border border-gray-800 p-6 rounded-lg relative text-center group hover:border-blue-500 transition-colors reveal-card delay-3 animate-float">
+                        class="bg-white text-burgundydark border-2 border-skyblue p-6 rounded-xl relative text-center shadow-lg group hover:border-white transition-colors reveal-card delay-3 animate-float">
                         <div
-                            class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4">
+                            class="w-12 h-12 bg-skydeep text-white rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-4 shadow">
                             4</div>
-                        <h3 class="font-bold text-lg mb-2 text-blue-400">Pengujian & Dokumentasi</h3>
-                        <p class="text-gray-400 text-xs leading-relaxed">Uji coba latensi & kecepatan koneksi,
+                        <h3 class="font-bold text-lg mb-2 text-burgundy">Pengujian & Dokumentasi</h3>
+                        <p class="text-burgundydark/75 text-xs leading-relaxed">Uji coba latensi & kecepatan koneksi,
                             dilanjutkan mencatat laporan log maintenance teknis secara tertulis.</p>
                     </div>
                 </div>
@@ -371,12 +439,12 @@
     </section>
 
     <!-- KARYA SAYA (PROJECTS SECTION) -->
-    <section id="projects" class="bg-white text-black py-24 min-h-screen flex items-center">
+    <section id="projects" class="bg-white text-burgundydark py-24 min-h-screen flex items-center">
         <div class="max-w-6xl mx-auto px-4 w-full">
             <div class="text-center mb-16">
-                <h2 class="text-3xl font-extrabold uppercase tracking-wider">Karya Saya</h2>
-                <div class="h-1 w-16 bg-blue-600 mx-auto mt-4"></div>
-                <p class="text-gray-600 mt-4 text-sm md:text-base">Eksplorasi proyek mini game dan design yang telah saya
+                <h2 class="text-3xl font-extrabold uppercase tracking-wider text-burgundy">Karya Saya</h2>
+                <div class="h-1 w-16 bg-skydeep mx-auto mt-4 rounded-full"></div>
+                <p class="text-burgundydark/75 mt-4 text-sm md:text-base">Eksplorasi proyek mini game dan design yang telah saya
                     selesaikan.</p>
             </div>
 
@@ -384,24 +452,24 @@
                 <!-- KARYA 1 -->
                 <a href="https://github.com/yusufabdurahman144-creator/pixelgame1" target="_blank" class="block">
                     <div
-                        class="group border-2 border-black rounded-lg overflow-hidden bg-white shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-none transition-all flex flex-col justify-between reveal-card animate-float h-full">
+                        class="group border-2 border-burgundy rounded-xl overflow-hidden bg-white shadow-[6px_6px_0px_0px_#38BDF8] hover:shadow-none transition-all flex flex-col justify-between reveal-card animate-float h-full">
                         <div>
-                            <div class="grid grid-cols-2 h-52 bg-gray-900 border-b-2 border-black overflow-hidden">
+                            <div class="grid grid-cols-2 h-52 bg-burgundydark border-b-2 border-burgundy overflow-hidden">
                                 <div class="relative overflow-hidden">
                                     <img src="assets/game-code.png" alt="Code Project 1"
                                         class="w-full h-full object-cover"
                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <div
-                                        class="hidden absolute inset-0 bg-black/70 text-white text-xs font-bold items-center justify-center p-2 text-center">
+                                        class="hidden absolute inset-0 bg-burgundydark/90 text-skysoft text-xs font-bold items-center justify-center p-2 text-center">
                                         [ assets/game-code.png ]
                                     </div>
                                 </div>
-                                <div class="relative overflow-hidden border-l border-gray-800">
+                                <div class="relative overflow-hidden border-l border-skyblue/40">
                                     <img src="assets/game-result.png" alt="Hasil Project 1"
                                         class="w-full h-full object-cover"
                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <div
-                                        class="hidden absolute inset-0 bg-black/70 text-white text-xs font-bold items-center justify-center p-2 text-center">
+                                        class="hidden absolute inset-0 bg-burgundydark/90 text-skysoft text-xs font-bold items-center justify-center p-2 text-center">
                                         [ assets/game-result.png ]
                                     </div>
                                 </div>
@@ -409,9 +477,9 @@
 
                             <div class="p-6">
                                 <div class="flex justify-between items-start mb-2 gap-2">
-                                    <h3 class="font-bold text-xl text-black">Pixel Collector - Game Piksel Pertama</h3>
+                                    <h3 class="font-bold text-xl text-burgundydark">Pixel Collector - Game Piksel Pertama</h3>
                                 </div>
-                                <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                                <p class="text-burgundydark/75 text-sm mb-4 leading-relaxed">
                                     Pengembangan game berbasis 2D piksel menggunakan bahasa pemrograman Python dan
                                     library Pygame. Proyek ini melatih implementasi struktur logika <i>game loop</i>,
                                     inisialisasi koordinat objek, rendering warna RGB, manipulasi FPS, serta sistem
@@ -423,11 +491,11 @@
                         <div class="px-6 pb-6">
                             <div class="flex flex-wrap gap-2">
                                 <span
-                                    class="text-[11px] font-bold bg-black text-white px-2.5 py-1 rounded">Python</span>
+                                    class="text-[11px] font-bold bg-burgundy text-white px-2.5 py-1 rounded">Python</span>
                                 <span
-                                    class="text-[11px] font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded">Pygame</span>
+                                    class="text-[11px] font-bold bg-skysoft text-skydeep border border-skyblue/40 px-2.5 py-1 rounded">Pygame</span>
                                 <span
-                                    class="text-[11px] font-bold bg-gray-200 text-gray-800 px-2.5 py-1 rounded">Algoritma</span>
+                                    class="text-[11px] font-bold bg-burgundy/10 text-burgundy px-2.5 py-1 rounded">Algoritma</span>
                             </div>
                         </div>
                     </div>
@@ -435,21 +503,21 @@
 
                 <!-- KARYA 2 -->
                 <div
-                    class="group border-2 border-black rounded-lg overflow-hidden bg-white shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-none transition-all flex flex-col justify-between reveal-card delay-1 animate-float">
+                    class="group border-2 border-burgundy rounded-xl overflow-hidden bg-white shadow-[6px_6px_0px_0px_#38BDF8] hover:shadow-none transition-all flex flex-col justify-between reveal-card delay-1 animate-float">
                     <div>
-                        <div class="h-52 bg-gray-900 border-b-2 border-black overflow-hidden relative">
+                        <div class="h-52 bg-burgundydark border-b-2 border-burgundy overflow-hidden relative">
                             <img src="assets/praktikum.jpeg" alt="Hasil Praktikum" class="w-full h-full object-cover"
                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                             <div
-                                class="hidden absolute inset-0 bg-black/80 text-white text-xs font-bold items-center justify-center p-2 text-center flex-col gap-2">
-                                <i class="fa-solid fa-file-code text-2xl text-blue-400"></i>
+                                class="hidden absolute inset-0 bg-burgundydark/90 text-skysoft text-xs font-bold items-center justify-center p-2 text-center flex-col gap-2">
+                                <i class="fa-solid fa-file-code text-2xl text-skyblue"></i>
                                 <span>[assets/praktikum.jpeg]</span>
                             </div>
                         </div>
 
                         <div class="p-6">
-                            <h3 class="font-bold text-xl mb-2 text-black">Dokumentasi Praktikum Pemrograman</h3>
-                            <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                            <h3 class="font-bold text-xl mb-2 text-burgundydark">Dokumentasi Praktikum Pemrograman</h3>
+                            <p class="text-burgundydark/75 text-sm mb-4 leading-relaxed">
                                 Kumpulan analisis pemecahan masalah komputasi dasar dan dokumentasi algoritma
                                 pemrograman semester 1 Teknik Informatika.
                             </p>
@@ -458,10 +526,10 @@
 
                     <div class="px-6 pb-6">
                         <div class="flex flex-wrap gap-2">
-                            <span class="text-[11px] font-bold bg-black text-white px-2.5 py-1 rounded">C++</span>
+                            <span class="text-[11px] font-bold bg-burgundy text-white px-2.5 py-1 rounded">C++</span>
                             <span
-                                class="text-[11px] font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded">Markdown</span>
-                            <span class="text-[11px] font-bold bg-gray-200 text-gray-800 px-2.5 py-1 rounded">Struktur
+                                class="text-[11px] font-bold bg-skysoft text-skydeep border border-skyblue/40 px-2.5 py-1 rounded">Markdown</span>
+                            <span class="text-[11px] font-bold bg-burgundy/10 text-burgundy px-2.5 py-1 rounded">Struktur
                                 Data</span>
                         </div>
                     </div>
@@ -469,20 +537,20 @@
 
                 <!-- KARYA 3: DOKUMENTASI POSTER SLIDER (RASIO 4:5) -->
                 <div
-                    class="md:col-span-2 group border-2 border-black rounded-lg overflow-hidden bg-white shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all flex flex-col justify-between reveal-card delay-2 animate-float">
-                    <div class="p-6 bg-gray-950 border-b-2 border-black relative">
+                    class="md:col-span-2 group border-2 border-burgundy rounded-xl overflow-hidden bg-white shadow-[6px_6px_0px_0px_#38BDF8] transition-all flex flex-col justify-between reveal-card delay-2 animate-float">
+                    <div class="p-6 bg-burgundydark border-b-2 border-burgundy relative">
                         <div class="flex justify-between items-center mb-4">
                             <span
-                                class="text-xs font-bold bg-blue-600 text-white px-3 py-1 rounded-full tracking-wider uppercase">Galeri
+                                class="text-xs font-bold bg-skydeep text-white px-3 py-1 rounded-full tracking-wider uppercase">Galeri
                                 Poster </span>
                             <div class="flex gap-2">
                                 <button id="prevPoster" type="button"
-                                    class="w-9 h-9 bg-gray-900 hover:bg-blue-600 text-white border border-gray-700 rounded-lg flex items-center justify-center transition-colors"
+                                    class="w-9 h-9 bg-burgundy hover:bg-skydeep text-white border border-skyblue/40 rounded-lg flex items-center justify-center transition-colors"
                                     aria-label="Sebelumnya">
                                     <i class="fa-solid fa-chevron-left text-xs"></i>
                                 </button>
                                 <button id="nextPoster" type="button"
-                                    class="w-9 h-9 bg-gray-900 hover:bg-blue-600 text-white border border-gray-700 rounded-lg flex items-center justify-center transition-colors"
+                                    class="w-9 h-9 bg-burgundy hover:bg-skydeep text-white border border-skyblue/40 rounded-lg flex items-center justify-center transition-colors"
                                     aria-label="Selanjutnya">
                                     <i class="fa-solid fa-chevron-right text-xs"></i>
                                 </button>
@@ -494,13 +562,13 @@
                             class="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2">
                             <!-- Poster Terdepan Tambahan -->
                             <div
-                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-gray-900 rounded-lg border-2 border-gray-800 overflow-hidden relative">
+                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-burgundy/40 rounded-lg border-2 border-skyblue/50 overflow-hidden relative">
                                 <img src="assets/me.jpeg" alt="Poster Desain Terdepan"
                                     class="w-full h-full object-cover"
                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                 <div
-                                    class="hidden absolute inset-0 bg-gray-900 text-gray-400 text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
-                                    <i class="fa-regular fa-image text-2xl text-blue-500"></i>
+                                    class="hidden absolute inset-0 bg-burgundydark text-skysoft text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
+                                    <i class="fa-regular fa-image text-2xl text-skyblue"></i>
                                     <span>[ assets/me.jpeg ]<br><span class="text-[10px] font-normal">Rasio
                                             4:5</span></span>
                                 </div>
@@ -508,13 +576,13 @@
 
                             <!-- Poster 1 -->
                             <div
-                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-gray-900 rounded-lg border-2 border-gray-800 overflow-hidden relative">
+                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-burgundy/40 rounded-lg border-2 border-skyblue/50 overflow-hidden relative">
                                 <img src="assets/slide-1-poster.jpeg" alt="Poster Dokumentasi 1"
                                     class="w-full h-full object-cover"
                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                 <div
-                                    class="hidden absolute inset-0 bg-gray-900 text-gray-400 text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
-                                    <i class="fa-regular fa-image text-2xl text-blue-500"></i>
+                                    class="hidden absolute inset-0 bg-burgundydark text-skysoft text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
+                                    <i class="fa-regular fa-image text-2xl text-skyblue"></i>
                                     <span>[ assets/slide-1-poster.jpeg ]<br><span class="text-[10px] font-normal">Rasio
                                             4:5</span></span>
                                 </div>
@@ -522,13 +590,13 @@
 
                             <!-- Poster 2 -->
                             <div
-                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-gray-900 rounded-lg border-2 border-gray-800 overflow-hidden relative">
+                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-burgundy/40 rounded-lg border-2 border-skyblue/50 overflow-hidden relative">
                                 <img src="assets/slide-2-poster.jpeg" alt="Poster Dokumentasi 2"
                                     class="w-full h-full object-cover"
                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                 <div
-                                    class="hidden absolute inset-0 bg-gray-900 text-gray-400 text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
-                                    <i class="fa-regular fa-image text-2xl text-blue-500"></i>
+                                    class="hidden absolute inset-0 bg-burgundydark text-skysoft text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
+                                    <i class="fa-regular fa-image text-2xl text-skyblue"></i>
                                     <span>[ assets/slide-2-poster.jpeg ]<br><span class="text-[10px] font-normal">Rasio
                                             4:5</span></span>
                                 </div>
@@ -536,13 +604,13 @@
 
                             <!-- Poster 3 -->
                             <div
-                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-gray-900 rounded-lg border-2 border-gray-800 overflow-hidden relative">
+                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-burgundy/40 rounded-lg border-2 border-skyblue/50 overflow-hidden relative">
                                 <img src="assets/slide-3-poster.jpeg" alt="Poster Dokumentasi 3"
                                     class="w-full h-full object-cover"
                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                 <div
-                                    class="hidden absolute inset-0 bg-gray-900 text-gray-400 text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
-                                    <i class="fa-regular fa-image text-2xl text-blue-500"></i>
+                                    class="hidden absolute inset-0 bg-burgundydark text-skysoft text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
+                                    <i class="fa-regular fa-image text-2xl text-skyblue"></i>
                                     <span>[ assets/slide-3-poster.jpeg ]<br><span class="text-[10px] font-normal">Rasio
                                             4:5</span></span>
                                 </div>
@@ -550,13 +618,13 @@
 
                             <!-- Poster 4 -->
                             <div
-                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-gray-900 rounded-lg border-2 border-gray-800 overflow-hidden relative">
+                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-burgundy/40 rounded-lg border-2 border-skyblue/50 overflow-hidden relative">
                                 <img src="assets/slide-4-poster.jpeg" alt="Poster Dokumentasi 4"
                                     class="w-full h-full object-cover"
                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                 <div
-                                    class="hidden absolute inset-0 bg-gray-900 text-gray-400 text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
-                                    <i class="fa-regular fa-image text-2xl text-blue-500"></i>
+                                    class="hidden absolute inset-0 bg-burgundydark text-skysoft text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
+                                    <i class="fa-regular fa-image text-2xl text-skyblue"></i>
                                     <span>[ assets/slide-4-poster.jpeg ]<br><span class="text-[10px] font-normal">Rasio
                                             4:5</span></span>
                                 </div>
@@ -564,13 +632,13 @@
 
                             <!-- Poster 5 -->
                             <div
-                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-gray-900 rounded-lg border-2 border-gray-800 overflow-hidden relative">
+                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-burgundy/40 rounded-lg border-2 border-skyblue/50 overflow-hidden relative">
                                 <img src="assets/slide-5-poster.jpeg" alt="Poster Dokumentasi 5"
                                     class="w-full h-full object-cover"
                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                 <div
-                                    class="hidden absolute inset-0 bg-gray-900 text-gray-400 text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
-                                    <i class="fa-regular fa-image text-2xl text-blue-500"></i>
+                                    class="hidden absolute inset-0 bg-burgundydark text-skysoft text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
+                                    <i class="fa-regular fa-image text-2xl text-skyblue"></i>
                                     <span>[ assets/slide-5-poster.jpeg ]<br><span class="text-[10px] font-normal">Rasio
                                             4:5</span></span>
                                 </div>
@@ -580,19 +648,19 @@
 
                     <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
-                            <h3 class="font-bold text-xl mb-1 text-black">Dokumentasi Desain & Poster Karya</h3>
-                            <p class="text-gray-600 text-sm leading-relaxed">
+                            <h3 class="font-bold text-xl mb-1 text-burgundydark">Dokumentasi Desain & Poster Karya</h3>
+                            <p class="text-burgundydark/75 text-sm leading-relaxed">
                                 Kumpulan publikasi poster visual dan infografis proyek dengan rasio 4:5 (geser atau klik
                                 tombol panah untuk melihat seluruh koleksi).
                             </p>
                         </div>
                         <div class="flex flex-wrap gap-2 shrink-0">
-                            <span class="text-[11px] font-bold bg-black text-white px-2.5 py-1 rounded">Desain
+                            <span class="text-[11px] font-bold bg-burgundy text-white px-2.5 py-1 rounded">Desain
                                 Grafis</span>
                             <span
-                                class="text-[11px] font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded">Poster</span>
+                                class="text-[11px] font-bold bg-skysoft text-skydeep border border-skyblue/40 px-2.5 py-1 rounded">Poster</span>
                             <span
-                                class="text-[11px] font-bold bg-gray-200 text-gray-800 px-2.5 py-1 rounded">Dokumentasi</span>
+                                class="text-[11px] font-bold bg-burgundy/10 text-burgundy px-2.5 py-1 rounded">Dokumentasi</span>
                         </div>
                     </div>
                 </div>
@@ -602,12 +670,12 @@
     </section>
 
     <!-- CONTACT ME SECTION (Gmail, No Telp & Alamat Rumah) -->
-    <section id="contact-section" class="bg-gray-950 text-white py-20 border-t border-gray-900">
+    <section id="contact-section" class="bg-skysoft text-burgundydark py-20 border-t-2 border-burgundy/15">
         <div class="max-w-5xl mx-auto px-4">
             <div class="text-center mb-14">
-                <h2 class="text-3xl font-extrabold uppercase tracking-wider text-blue-500">Contact Me</h2>
-                <div class="h-1 w-16 bg-blue-600 mx-auto mt-3"></div>
-                <p class="text-gray-400 mt-3 text-sm">Jangan ragu untuk menghubungi saya untuk diskusi proyek atau
+                <h2 class="text-3xl font-extrabold uppercase tracking-wider text-burgundy">Contact Me</h2>
+                <div class="h-1 w-16 bg-skydeep mx-auto mt-3 rounded-full"></div>
+                <p class="text-burgundydark/75 mt-3 text-sm">Jangan ragu untuk menghubungi saya untuk diskusi proyek atau
                     kesempatan kerja sama.</p>
             </div>
 
@@ -616,35 +684,35 @@
 
                 <!-- Email/Gmail Card -->
                 <a href="mailto:yusuf.abdurahman144@gmail.com"
-                    class="bg-gray-900 border border-gray-800 p-8 rounded-xl text-center group hover:border-blue-500 transition-all shadow-lg hover:translate-y-1 reveal-card animate-float block">
+                    class="bg-white border-2 border-burgundy p-8 rounded-xl text-center group hover:border-skydeep transition-all shadow-md hover:-translate-y-1 reveal-card animate-float block">
                     <div
-                        class="w-14 h-14 bg-blue-600/20 text-blue-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        class="w-14 h-14 bg-skysoft text-skydeep border border-skyblue/50 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 group-hover:bg-burgundy group-hover:text-white transition-colors">
                         <i class="fa-solid fa-envelope"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-1 text-white">Gmail</h3>
-                    <p class="text-gray-400 text-sm break-all">yusuf.abdurahman144@gmail.com</p>
+                    <h3 class="font-bold text-lg mb-1 text-burgundydark">Gmail</h3>
+                    <p class="text-burgundydark/75 text-sm break-all">yusuf.abdurahman144@gmail.com</p>
                 </a>
 
                 <!-- No Telepon / WhatsApp Card -->
                 <a href="https://wa.me/6283873768466" target="_blank"
-                    class="bg-gray-900 border border-gray-800 p-8 rounded-xl text-center group hover:border-blue-500 transition-all shadow-lg hover:translate-y-1 reveal-card delay-1 animate-float block">
+                    class="bg-white border-2 border-burgundy p-8 rounded-xl text-center group hover:border-skydeep transition-all shadow-md hover:-translate-y-1 reveal-card delay-1 animate-float block">
                     <div
-                        class="w-14 h-14 bg-blue-600/20 text-blue-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        class="w-14 h-14 bg-skysoft text-skydeep border border-skyblue/50 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 group-hover:bg-burgundy group-hover:text-white transition-colors">
                         <i class="fa-solid fa-phone"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-1 text-white">No. Telepon / WA</h3>
-                    <p class="text-gray-400 text-sm">+62 838-7376-8466</p>
+                    <h3 class="font-bold text-lg mb-1 text-burgundydark">No. Telepon / WA</h3>
+                    <p class="text-burgundydark/75 text-sm">+62 838-7376-8466</p>
                 </a>
 
                 <!-- Alamat Rumah Card -->
                 <div
-                    class="bg-gray-900 border border-gray-800 p-8 rounded-xl text-center group hover:border-blue-500 transition-all shadow-lg reveal-card delay-2 animate-float">
+                    class="bg-white border-2 border-burgundy p-8 rounded-xl text-center group hover:border-skydeep transition-all shadow-md reveal-card delay-2 animate-float">
                     <div
-                        class="w-14 h-14 bg-blue-600/20 text-blue-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        class="w-14 h-14 bg-skysoft text-skydeep border border-skyblue/50 rounded-full flex items-center justify-center text-2xl mx-auto mb-4 group-hover:bg-burgundy group-hover:text-white transition-colors">
                         <i class="fa-solid fa-location-dot"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-1 text-white">Tinggal</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">
+                    <h3 class="font-bold text-lg mb-1 text-burgundydark">Tinggal</h3>
+                    <p class="text-burgundydark/75 text-sm leading-relaxed">
                         Bandung, Jawa Barat, Indonesia
                     </p>
                 </div>
@@ -654,13 +722,13 @@
     </section>
 
     <!-- FOOTER -->
-    <footer id="contact" class="bg-black text-white py-12 border-t border-gray-900">
+    <footer id="contact" class="bg-burgundydark text-white py-12 border-t-2 border-skyblue/50">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-6">
             <div class="text-center sm:text-left">
-                <p class="text-blue-500 font-bold mb-1">Yusuf Abdurahman Sidik</p>
-                <p class="text-gray-500 text-xs">Teknik Informatika • Universitas Widyatama</p>
+                <p class="text-skyblue font-bold mb-1">Yusuf Abdurahman Sidik</p>
+                <p class="text-skysoft/70 text-xs">Teknik Informatika • Universitas Widyatama</p>
             </div>
-            <p class="text-xs text-gray-500">&copy; 2026 Yusuf.AS. All rights reserved.</p>
+            <p class="text-xs text-skysoft/70">&copy; 2026 Yusuf.AS. All rights reserved.</p>
         </div>
     </footer>
 
