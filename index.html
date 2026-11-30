@@ -57,6 +57,16 @@
             animation-delay: 0.6s;
             transition-delay: 0.45s;
         }
+
+        /* Sembunyikan Scrollbar untuk Slider */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
 
@@ -64,13 +74,35 @@
 
     <!-- NAVIGATION BAR -->
     <header class="sticky top-0 z-50 bg-black text-white border-b border-gray-800">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center relative">
             <a href="#" class="text-xl font-bold tracking-wider text-blue-500">Portofolio</a>
-            <nav class="space-x-6 text-sm font-medium hidden md:block">
-                <a href="#about" class="hover:text-blue-500 transition-colors">About Me</a>
-                <a href="#background" class="hover:text-blue-500 transition-colors">Keahlian & Studi</a>
-                <a href="#projects" class="hover:text-blue-500 transition-colors">Karya Saya</a>
-                <a href="#contact-section" class="hover:text-blue-500 transition-colors">Kontak</a>
+
+            <!-- Tombol Garis 3 (Hamburger Menu) -->
+            <button id="menuToggle" type="button"
+                class="text-white hover:text-blue-500 focus:outline-none p-2 rounded-lg border border-gray-800 hover:border-blue-500 transition-colors"
+                aria-label="Buka Menu">
+                <i id="menuIcon" class="fa-solid fa-bars text-xl"></i>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <nav id="dropdownMenu"
+                class="hidden absolute right-4 top-full mt-2 w-56 bg-gray-950 border border-gray-800 rounded-xl shadow-2xl py-2 flex-col z-50">
+                <a href="#about"
+                    class="menu-link px-5 py-3 text-sm font-medium text-gray-200 hover:bg-blue-600/20 hover:text-blue-400 transition-colors flex items-center gap-3">
+                    <i class="fa-solid fa-user w-4 text-blue-500"></i> About Me
+                </a>
+                <a href="#background"
+                    class="menu-link px-5 py-3 text-sm font-medium text-gray-200 hover:bg-blue-600/20 hover:text-blue-400 transition-colors flex items-center gap-3">
+                    <i class="fa-solid fa-graduation-cap w-4 text-blue-500"></i> Keahlian & Studi
+                </a>
+                <a href="#projects"
+                    class="menu-link px-5 py-3 text-sm font-medium text-gray-200 hover:bg-blue-600/20 hover:text-blue-400 transition-colors flex items-center gap-3">
+                    <i class="fa-solid fa-folder-open w-4 text-blue-500"></i> Karya Saya
+                </a>
+                <a href="#contact-section"
+                    class="menu-link px-5 py-3 text-sm font-medium text-gray-200 hover:bg-blue-600/20 hover:text-blue-400 transition-colors flex items-center gap-3">
+                    <i class="fa-solid fa-envelope w-4 text-blue-500"></i> Kontak
+                </a>
             </nav>
         </div>
     </header>
@@ -83,7 +115,8 @@
             <div
                 class="mb-6 w-36 h-36 rounded-full overflow-hidden border-4 border-blue-500 shadow-lg bg-gray-800 flex items-center justify-center relative group animate-float reveal-card">
                 <img src="assets/foto-profil.jpeg" alt="Foto Profil Yusuf Abdurahman Sidik"
-                    class="w-full h-full object-cover"
+                    class="w-full h-full object-cover scale-125"
+                    style="object-position: 65% center;"
                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                 <div
                     class="hidden absolute inset-0 bg-gray-800 text-gray-400 text-xs font-bold items-center justify-center text-center p-2">
@@ -93,7 +126,7 @@
 
             <span class="text-blue-500 font-semibold tracking-wider text-sm uppercase block mb-2 reveal-card">Halo,
                 Selamat Datang</span>
-            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight reveal-card delay-1">Yusuf Abdurahman
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight reveal-card delay-1">Perkenalkan, Saya Yusuf Abdurahman
                 Sidik</h1>
 
             <div
@@ -102,8 +135,8 @@
             </div>
 
             <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-8 leading-relaxed reveal-card delay-2">
-                Saya adalah seorang mahasiswa aktif dibidang Teknik Informatika dengan latar belakang Teknik Komputer &
-                Jaringan (TKJ). Berfokus mempelajari pengembangan web, algoritma, serta pemeliharaan infrastruktur
+                Saya adalah seorang mahasiswa dibidang Teknik Informatika Universitas Widyatama dengan latar belakang Teknik Komputer &
+                Jaringan (TKJ) saat masih bersekolah di SMK ICB Cinta Teknika. Saya saat ini berfokus mempelajari pengembangan web, algoritma, Design Visual, serta pemeliharaan infrastruktur
                 jaringan.
             </p>
 
@@ -189,15 +222,14 @@
                     <div class="bg-gray-900 p-6 rounded-lg border border-gray-800 reveal-card delay-2 animate-float">
                         <div class="flex justify-between items-center mb-2">
                             <div>
-                                <h3 class="font-bold text-lg text-white">Pemrograman Python & Logika Game 2D</h3>
-                                <span class="text-xs text-blue-400 font-medium">Periode: 2026 - Sekarang (Semester 1
-                                    IT)</span>
+                                <h3 class="font-bold text-lg text-white">Editing Visual Design</h3>
+                                <span class="text-xs text-blue-400 font-medium">Belajar dirumah (otodidak)</span>
                             </div>
-                            <span class="text-sm font-bold text-blue-500">25%</span>
+                            <span class="text-sm font-bold text-blue-500"> git80%</span>
                         </div>
                         <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
                             <div class="progress-bar bg-blue-600 h-3 rounded-full w-0 transition-all duration-1000 ease-out"
-                                data-target="25%"></div>
+                                data-target="80%"></div>
                         </div>
                     </div>
 
@@ -344,7 +376,7 @@
             <div class="text-center mb-16">
                 <h2 class="text-3xl font-extrabold uppercase tracking-wider">Karya Saya</h2>
                 <div class="h-1 w-16 bg-blue-600 mx-auto mt-4"></div>
-                <p class="text-gray-600 mt-4 text-sm md:text-base">Eksplorasi proyek coding dan aplikasi yang telah saya
+                <p class="text-gray-600 mt-4 text-sm md:text-base">Eksplorasi proyek mini game dan design yang telah saya
                     selesaikan.</p>
             </div>
 
@@ -378,8 +410,6 @@
                             <div class="p-6">
                                 <div class="flex justify-between items-start mb-2 gap-2">
                                     <h3 class="font-bold text-xl text-black">Pixel Collector - Game Piksel Pertama</h3>
-                                    <span
-                                        class="text-xs font-bold bg-blue-600 text-white px-2 py-1 rounded shrink-0">Terbaru</span>
                                 </div>
                                 <p class="text-gray-600 text-sm mb-4 leading-relaxed">
                                     Pengembangan game berbasis 2D piksel menggunakan bahasa pemrograman Python dan
@@ -433,6 +463,136 @@
                                 class="text-[11px] font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded">Markdown</span>
                             <span class="text-[11px] font-bold bg-gray-200 text-gray-800 px-2.5 py-1 rounded">Struktur
                                 Data</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KARYA 3: DOKUMENTASI POSTER SLIDER (RASIO 4:5) -->
+                <div
+                    class="md:col-span-2 group border-2 border-black rounded-lg overflow-hidden bg-white shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all flex flex-col justify-between reveal-card delay-2 animate-float">
+                    <div class="p-6 bg-gray-950 border-b-2 border-black relative">
+                        <div class="flex justify-between items-center mb-4">
+                            <span
+                                class="text-xs font-bold bg-blue-600 text-white px-3 py-1 rounded-full tracking-wider uppercase">Galeri
+                                Poster </span>
+                            <div class="flex gap-2">
+                                <button id="prevPoster" type="button"
+                                    class="w-9 h-9 bg-gray-900 hover:bg-blue-600 text-white border border-gray-700 rounded-lg flex items-center justify-center transition-colors"
+                                    aria-label="Sebelumnya">
+                                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                                </button>
+                                <button id="nextPoster" type="button"
+                                    class="w-9 h-9 bg-gray-900 hover:bg-blue-600 text-white border border-gray-700 rounded-lg flex items-center justify-center transition-colors"
+                                    aria-label="Selanjutnya">
+                                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Container Slider Rasio 4:5 -->
+                        <div id="posterSlider"
+                            class="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2">
+                            <!-- Poster Terdepan Tambahan -->
+                            <div
+                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-gray-900 rounded-lg border-2 border-gray-800 overflow-hidden relative">
+                                <img src="assets/me.jpeg" alt="Poster Desain Terdepan"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div
+                                    class="hidden absolute inset-0 bg-gray-900 text-gray-400 text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
+                                    <i class="fa-regular fa-image text-2xl text-blue-500"></i>
+                                    <span>[ assets/me.jpeg ]<br><span class="text-[10px] font-normal">Rasio
+                                            4:5</span></span>
+                                </div>
+                            </div>
+
+                            <!-- Poster 1 -->
+                            <div
+                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-gray-900 rounded-lg border-2 border-gray-800 overflow-hidden relative">
+                                <img src="assets/slide-1-poster.jpeg" alt="Poster Dokumentasi 1"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div
+                                    class="hidden absolute inset-0 bg-gray-900 text-gray-400 text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
+                                    <i class="fa-regular fa-image text-2xl text-blue-500"></i>
+                                    <span>[ assets/slide-1-poster.jpeg ]<br><span class="text-[10px] font-normal">Rasio
+                                            4:5</span></span>
+                                </div>
+                            </div>
+
+                            <!-- Poster 2 -->
+                            <div
+                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-gray-900 rounded-lg border-2 border-gray-800 overflow-hidden relative">
+                                <img src="assets/slide-2-poster.jpeg" alt="Poster Dokumentasi 2"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div
+                                    class="hidden absolute inset-0 bg-gray-900 text-gray-400 text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
+                                    <i class="fa-regular fa-image text-2xl text-blue-500"></i>
+                                    <span>[ assets/slide-2-poster.jpeg ]<br><span class="text-[10px] font-normal">Rasio
+                                            4:5</span></span>
+                                </div>
+                            </div>
+
+                            <!-- Poster 3 -->
+                            <div
+                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-gray-900 rounded-lg border-2 border-gray-800 overflow-hidden relative">
+                                <img src="assets/slide-3-poster.jpeg" alt="Poster Dokumentasi 3"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div
+                                    class="hidden absolute inset-0 bg-gray-900 text-gray-400 text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
+                                    <i class="fa-regular fa-image text-2xl text-blue-500"></i>
+                                    <span>[ assets/slide-3-poster.jpeg ]<br><span class="text-[10px] font-normal">Rasio
+                                            4:5</span></span>
+                                </div>
+                            </div>
+
+                            <!-- Poster 4 -->
+                            <div
+                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-gray-900 rounded-lg border-2 border-gray-800 overflow-hidden relative">
+                                <img src="assets/slide-4-poster.jpeg" alt="Poster Dokumentasi 4"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div
+                                    class="hidden absolute inset-0 bg-gray-900 text-gray-400 text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
+                                    <i class="fa-regular fa-image text-2xl text-blue-500"></i>
+                                    <span>[ assets/slide-4-poster.jpeg ]<br><span class="text-[10px] font-normal">Rasio
+                                            4:5</span></span>
+                                </div>
+                            </div>
+
+                            <!-- Poster 5 -->
+                            <div
+                                class="w-60 sm:w-64 aspect-[4/5] shrink-0 snap-center bg-gray-900 rounded-lg border-2 border-gray-800 overflow-hidden relative">
+                                <img src="assets/slide-5-poster.jpeg" alt="Poster Dokumentasi 5"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div
+                                    class="hidden absolute inset-0 bg-gray-900 text-gray-400 text-xs font-bold items-center justify-center p-4 text-center flex-col gap-2">
+                                    <i class="fa-regular fa-image text-2xl text-blue-500"></i>
+                                    <span>[ assets/slide-5-poster.jpeg ]<br><span class="text-[10px] font-normal">Rasio
+                                            4:5</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-bold text-xl mb-1 text-black">Dokumentasi Desain & Poster Karya</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                Kumpulan publikasi poster visual dan infografis proyek dengan rasio 4:5 (geser atau klik
+                                tombol panah untuk melihat seluruh koleksi).
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 shrink-0">
+                            <span class="text-[11px] font-bold bg-black text-white px-2.5 py-1 rounded">Desain
+                                Grafis</span>
+                            <span
+                                class="text-[11px] font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded">Poster</span>
+                            <span
+                                class="text-[11px] font-bold bg-gray-200 text-gray-800 px-2.5 py-1 rounded">Dokumentasi</span>
                         </div>
                     </div>
                 </div>
@@ -504,10 +664,52 @@
         </div>
     </footer>
 
-    <!-- SCRIPT JAVASCRIPT UNTUK ANIMASI BUBBLE MASUK & PROGRESS BAR -->
+    <!-- SCRIPT JAVASCRIPT UNTUK ANIMASI BUBBLE MASUK, PROGRESS BAR, SLIDER POSTER & MENU -->
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            // 1. Intersection Observer untuk Animasi Progress Bar
+            // 1. Toggle Hamburger Menu Kanan Atas
+            const menuToggle = document.getElementById('menuToggle');
+            const dropdownMenu = document.getElementById('dropdownMenu');
+            const menuIcon = document.getElementById('menuIcon');
+            const menuLinks = document.querySelectorAll('.menu-link');
+
+            if (menuToggle && dropdownMenu && menuIcon) {
+                menuToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isHidden = dropdownMenu.classList.contains('hidden');
+                    if (isHidden) {
+                        dropdownMenu.classList.remove('hidden');
+                        dropdownMenu.classList.add('flex');
+                        menuIcon.classList.remove('fa-bars');
+                        menuIcon.classList.add('fa-xmark');
+                    } else {
+                        dropdownMenu.classList.add('hidden');
+                        dropdownMenu.classList.remove('flex');
+                        menuIcon.classList.remove('fa-xmark');
+                        menuIcon.classList.add('fa-bars');
+                    }
+                });
+
+                menuLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        dropdownMenu.classList.add('hidden');
+                        dropdownMenu.classList.remove('flex');
+                        menuIcon.classList.remove('fa-xmark');
+                        menuIcon.classList.add('fa-bars');
+                    });
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!dropdownMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                        dropdownMenu.classList.add('hidden');
+                        dropdownMenu.classList.remove('flex');
+                        menuIcon.classList.remove('fa-xmark');
+                        menuIcon.classList.add('fa-bars');
+                    }
+                });
+            }
+
+            // 2. Intersection Observer untuk Animasi Progress Bar
             const progressBars = document.querySelectorAll('.progress-bar');
             const progressObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
@@ -516,11 +718,11 @@
                         entry.target.style.width = targetWidth;
                     }
                 });
-            }, { threshold: 0.3 });
+            }, { threshold: 0.1 });
 
             progressBars.forEach(bar => progressObserver.observe(bar));
 
-            // 2. Intersection Observer untuk Animasi Scroll Reveal (Bubble Masuk)
+            // 3. Intersection Observer untuk Animasi Scroll Reveal (Bubble Masuk)
             const revealCards = document.querySelectorAll('.reveal-card');
             const revealObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
@@ -528,9 +730,24 @@
                         entry.target.classList.add('active');
                     }
                 });
-            }, { threshold: 0.15 });
+            }, { threshold: 0.05, rootMargin: '0px 0px 80px 0px' });
 
             revealCards.forEach(card => revealObserver.observe(card));
+
+            // 4. Kontrol Navigasi Slider Poster
+            const posterSlider = document.getElementById('posterSlider');
+            const prevPoster = document.getElementById('prevPoster');
+            const nextPoster = document.getElementById('nextPoster');
+
+            if (posterSlider && prevPoster && nextPoster) {
+                prevPoster.addEventListener('click', () => {
+                    posterSlider.scrollBy({ left: -276, behavior: 'smooth' });
+                });
+
+                nextPoster.addEventListener('click', () => {
+                    posterSlider.scrollBy({ left: 276, behavior: 'smooth' });
+                });
+            }
         });
     </script>
 </body>
